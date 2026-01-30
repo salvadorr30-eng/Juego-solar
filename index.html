@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#000000">
+    <title>Explorador del Sistema Solar</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <canvas id="gameCanvas"></canvas>
+    <div id="ui-layer">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <h1>¡Exploradores del Sistema Solar!</h1>
+            <button onclick="game.setState('EXPLORE')">🔭 Explorar</button>
+            <button onclick="game.setState('QUIZ')">❓ Quiz Viajero</button>
+            <button onclick="game.setState('SURVIVAL')">☄️ Asteroides</button>
+            <button onclick="game.setState('LEARN')">🎓 Aprender</button>
+        </div>
+
+        <!-- HUD (Heads Up Display) -->
+        <div id="hud" class="hidden">
+            <div class="hud-left">
+                <button class="hud-btn" onclick="game.setState('MENU')">🏠</button>
+            </div>
+            <div class="hud-center">
+                <div id="lives-display" class="hidden">❤️❤️❤️</div>
+            </div>
+            <div class="hud-right">
+                <span id="score-display">0</span>
+            </div>
+        </div>
+
+        <!-- Planet Info Modal -->
+        <div id="planet-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="modal-title">Planeta</h2>
+                <div id="modal-facts"></div>
+                <div id="modal-quiz-section">
+                    <p id="mini-quiz-q">Pregunta...</p>
+                    <div id="mini-quiz-opts" class="options-grid"></div>
+                </div>
+                <button class="close-btn" onclick="game.closePlanetModal()">Volver al Mapa</button>
+            </div>
+        </div>
+
+        <!-- Global Quiz Screen -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <span id="quiz-progress">Pregunta 1/10</span>
+                <span id="quiz-lives">❤️❤️❤️</span>
+            </div>
+            <div class="quiz-card">
+                <h2 id="quiz-question">¿Pregunta?</h2>
+                <div id="quiz-options" class="options-vert"></div>
+            </div>
+        </div>
+
+        <!-- Learn Screen (Carousel) -->
+        <div id="learn-screen" class="screen hidden">
+            <button class="hud-btn top-left" onclick="game.setState('MENU')">🏠</button>
+            <div id="carousel-container">
+                <div id="learn-card" class="learn-card">
+                    <div id="learn-icon">🌍</div>
+                    <h2 id="learn-title">Tierra</h2>
+                    <ul id="learn-facts"></ul>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button onclick="game.prevCard()">⬅️</button>
+                <button onclick="game.nextCard()">➡️</button>
+            </div>
+            <p class="hint">Desliza para ver más</p>
+        </div>
+
+        <!-- Game Over -->
+        <div id="game-over" class="screen hidden">
+            <h1>¡Fin de la Misión!</h1>
+            <h2 id="final-score">Puntos: 0</h2>
+            <button onclick="game.setState('MENU')">Volver al Menú</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // PWA Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('SW registrado', reg))
+                    .catch(err => console.log('SW error', err));
+            });
+        }
+    </script>
+</body>
+
+</html>

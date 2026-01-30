@@ -1,0 +1,17 @@
+{
+  "name": "Explorador Solar",
+  "short_name": "SolarExp",
+  "description": "Explora el Sistema Solar, aprende y sobrevive a asteroides.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "fullscreen",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait"
+}
